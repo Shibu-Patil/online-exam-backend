@@ -3,6 +3,8 @@ import jwt from "jsonwebtoken";
 export const auth=(req,res,next)=>{
 
  const token=req.headers.authorization;
+ console.log(token);
+ 
 
  const decoded=jwt.verify(token,process.env.JWT_SECRET);
 

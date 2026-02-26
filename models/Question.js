@@ -1,21 +1,38 @@
 import mongoose from "mongoose";
 
-const questionSchema=new mongoose.Schema({
+const questionSchema = new mongoose.Schema({
 
- question:String,
-
- options:{
-  type:[String],
-  validate:v=>v.length===4
+ question:{
+  type:String,
+  required:true
  },
 
- correctAnswer:Number,
+ options:[
+  {
+   id:{
+    type:Number,
+    required:true
+   },
+
+   optionDetails:{
+    type:String,
+    required:true
+   }
+  }
+ ],
+
+ correctAnswer:{
+  type:Number, // option id
+  required:true
+ },
 
  createdBy:{
   type:mongoose.Schema.Types.ObjectId,
   ref:"User"
  }
 
+},{
+ timestamps:true
 });
 
 export default mongoose.model("Question",questionSchema);
